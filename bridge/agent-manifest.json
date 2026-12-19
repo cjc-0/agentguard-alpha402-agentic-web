@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "alpha402_risk_node"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

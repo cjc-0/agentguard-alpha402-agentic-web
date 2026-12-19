@@ -1,0 +1,86 @@
+{
+  "brand": "AgentGuard Alpha402 Risk Node",
+  "networks": [
+    {
+      "name": "alpha402_risk_node",
+      "front_man": "alpha402_orchestrator",
+      "hocon": "./alpha402_risk_node.network.json",
+      "description": "Open Agentic Web node for verifiable prediction-market Net EV gating, BSC/Stellar x402 v2 settlement verification, and pre-execution agent risk checks using live public Alpha402 APIs.",
+      "tags": [
+        "agentified-website",
+        "risk-guard",
+        "x402",
+        "prediction-markets",
+        "byok"
+      ],
+      "sample_queries": [
+        "Check if buying a prediction share at $0.85 with an estimated 82.5% win probability is positive Net EV under a 200bps fee.",
+        "Evaluate the risk of a $10.50 trade against a $55.41 portfolio with an 8% hard stop-loss.",
+        "Inspect the live Alpha402 x402 v2 node status and on-chain .ai Agent ID stats.",
+        "Explain the verified OrbitGuard x402 Stellar Testnet attestation receipts.",
+        "Execute a live on-chain swap on BSC for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://api.windleaf.eu.cc"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only the declared Alpha402 public HTTPS API origin (https://api.windleaf.eu.cc) for read-only health and x402 metadata inspection after visitor interaction. Never forwards private keys or router credentials."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "alpha402_risk_node",
+    "front_man": "alpha402_orchestrator",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#92400e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "alpha402_risk_node",
+        "front_man": "alpha402_orchestrator",
+        "aliases": [
+          "alpha402_risk_node",
+          "alpha402_orchestrator",
+          "agentguard_alpha402"
+        ],
+        "url": "alpha402_risk_node"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_node_state",
+      "evaluate_prediction_ev",
+      "simulate_position_risk",
+      "fetch_alpha402_health"
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+/* AgentGuard Alpha402 Risk Node — Open Agentic Web stylesheet */
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #0b1120;
+  --border: #334155;
+  --fg: #f8fafc;
+  --muted: #94a3b8;
+  --gold: #f3ba2f;
+  --gold-dark: #92400e;
+  --allow: #10b981;
+  --reject: #ef4444;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a { color: var(--gold); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+.hero {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  margin-bottom: 24px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(243, 186, 47, 0.16);
+  color: var(--gold);
+  border: 1px solid rgba(243, 186, 47, 0.35);
+  margin-bottom: 10px;
+}
+
+.hero h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 780px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.card h2 { margin: 0 0 12px; font-size: 17px; color: var(--fg); }
+.card label { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+.card input[type="number"] {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.btn {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--gold-dark);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: #78350f; }
+
+.result {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.result.allow { border-color: var(--allow); }
+.result.reject { border-color: var(--reject); }
+
+.meta-list { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.meta-list li { padding: 6px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.5); overflow-wrap: anywhere; }
+.meta-list li:last-child { border-bottom: 0; }
+.meta-key { color: var(--muted); display: inline-block; min-width: 115px; }
+
+/* Assistant layout — official Open Agentic Web runtime slots */
+.assistant {
+  margin-top: 32px;
+  padding: 22px 24px;
+  background: #ffffff;
+  color: #1f2328;
+  border-radius: 14px;
+  border: 1px solid #d0d7de;
+}
+.assistant h2 { margin: 0 0 6px; color: #1f2328; }
+.assistant p { margin: 6px 0; color: #334155; }
+.assistant-note { font-size: 13px; color: #475569; }
+#assistant-status { font-size: 13px; font-weight: 600; color: #92400e; margin: 10px 0 14px; }
+
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1f2328;
+  --ns-primary: #92400e;
+  --ns-accent: #1e3a8a;
+  --ns-border: #d0d7de;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f6f8fa;
+  --ns-muted: #59636e;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 680px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+
+footer { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+}

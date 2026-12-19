@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "alpha402_risk_node",
+      "front_man": "alpha402_orchestrator",
+      "aliases": [
+        "alpha402_risk_node",
+        "alpha402_orchestrator",
+        "agentguard_alpha402"
+      ],
+      "url": "alpha402_risk_node"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

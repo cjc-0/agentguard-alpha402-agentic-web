@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgentGuard Alpha402 Risk Node — Open Agentic Web</title>
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <span class="badge">Worldwide Agentic Web MVP Profile 0.3 · Read-Only</span>
+        <h1>AgentGuard Alpha402 Risk Node</h1>
+        <p>
+          Verifiable prediction-market Net EV gating, pre-execution portfolio risk checks, and live
+          x402 v2 settlement inspection across BSC and Stellar Testnet — powered by a browser-local
+          multi-agent Neuro SAN network with Bring-Your-Own-Key (BYOK) inference.
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="ev-title">
+          <h2 id="ev-title">Prediction Market Net EV Gate</h2>
+          <form id="ev-form">
+            <label for="ev-ask">Quoted Ask Price (USD, 0–1)</label>
+            <input id="ev-ask" type="number" step="0.001" min="0.001" max="0.999" value="0.85">
+            <label for="ev-prob">Estimated True Win Probability (0–1)</label>
+            <input id="ev-prob" type="number" step="0.001" min="0.001" max="0.999" value="0.825">
+            <label for="ev-fee">Taker Fee Rate (e.g., 0.02 = 200 bps)</label>
+            <input id="ev-fee" type="number" step="0.001" min="0" max="0.2" value="0.02">
+            <button type="submit" class="btn">Evaluate Net EV</button>
+          </form>
+          <pre id="ev-result" class="result"></pre>
+        </section>
+
+        <section class="card" aria-labelledby="risk-title">
+          <h2 id="risk-title">Portfolio Risk Policy Simulator</h2>
+          <form id="risk-form">
+            <label for="risk-equity">Total Portfolio Equity (USD)</label>
+            <input id="risk-equity" type="number" step="0.01" min="0.01" value="55.41">
+            <label for="risk-pos">Proposed Position Notional (USD)</label>
+            <input id="risk-pos" type="number" step="0.01" min="0.01" value="10.50">
+            <label for="risk-sl">Hard Stop-Loss (%)</label>
+            <input id="risk-sl" type="number" step="0.1" min="0.1" max="100" value="8">
+            <button type="submit" class="btn">Check Risk Guardrails</button>
+          </form>
+          <pre id="risk-result" class="result"></pre>
+        </section>
+
+        <section class="card" aria-labelledby="proofs-title">
+          <h2 id="proofs-title">Live Alpha402 &amp; On-Chain Proofs</h2>
+          <ul class="meta-list">
+            <li><span class="meta-key">x402 API:</span> <a href="https://api.windleaf.eu.cc/health" target="_blank" rel="noopener">api.windleaf.eu.cc/health</a></li>
+            <li><span class="meta-key">GitHub:</span> <a href="https://github.com/cjc-0/alpha402-agent" target="_blank" rel="noopener">cjc-0/alpha402-agent</a></li>
+            <li><span class="meta-key">BSC AgentPass:</span> <code>0xB851e679A6Ee3CD64C59c5680dB4c987be5875Ba</code></li>
+            <li><span class="meta-key">Agent ID NFT:</span> <code>0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</code></li>
+            <li><span class="meta-key">Stellar ALLOW:</span> Ledger <code>6318505</code> (Ed25519)</li>
+            <li><span class="meta-key">Stellar BLOCK:</span> Ledger <code>6318506</code> (Ed25519)</li>
+          </ul>
+          <button id="health-btn" type="button" class="btn">Check Live Alpha402 Health</button>
+          <pre id="health-result" class="result">Click to fetch https://api.windleaf.eu.cc/health</pre>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask AgentGuard Alpha402</h2>
+        <p>Ask the multi-agent network to evaluate prediction-market EV, simulate stop-loss drawdown, or inspect live Alpha402 x402 v2 health and on-chain proofs.</p>
+        <p class="assistant-note">Your messages and this page's read-only data go to the LLM provider you choose in the settings below. This node never requests private keys, signs transactions, or executes trades.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the calculators directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <footer>
+        AgentGuard Alpha402 Risk Node · Strictly Read-Only Static Bundle · Open Agentic Web Challenge
+      </footer>
+    </div>
+  </body>
+</html>

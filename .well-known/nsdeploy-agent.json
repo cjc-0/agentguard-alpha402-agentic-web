@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "alpha402_risk_node",
+  "front_man": "alpha402_orchestrator",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle; a public MCP facade requires an application host."
+}
